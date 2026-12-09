@@ -1,0 +1,7 @@
+{
+  "name": "pstack-addons",
+  "description": "ส่วนเสริมของ pstack สำหรับ Claude Code: local-ship (ส่งงานโดย merge เข้า main ในเครื่อง ไม่เปิด PR) และ gitlab-forge (ใช้ glab แทน gh เมื่อ forge เป็น GitLab)",
+  "version": "1.0.0",
+  "author": { "name": "AutoZ" },
+  "keywords": ["pstack", "poteto-mode", "ship", "merge", "gitlab", "glab", "no-pr"]
+}

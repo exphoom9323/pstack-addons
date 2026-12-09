@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pstack-addons",
+  "description": "ส่วนเสริมของ pstack (cursor-plugins) สำหรับ Claude Code: ส่งงานแบบไม่เปิด PR และส่งงานผ่าน GitLab MR",
+  "owner": { "name": "AutoZ" },
+  "plugins": [
+    {
+      "name": "pstack-addons",
+      "description": "local-ship (merge เข้า main ในเครื่อง แทน Opening a PR / Shipping) และ gitlab-forge (แปลงคำสั่ง gh ของ pstack เป็น glab สำหรับ GitLab MR)",
+      "category": "workflow",
+      "source": "./plugins/pstack-addons"
+    }
+  ]
+}
