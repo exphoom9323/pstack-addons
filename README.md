@@ -55,9 +55,11 @@ claude plugin update pstack-addons@pstack-addons
 
 ## ทดสอบแล้ว
 
-- `local-ship`: ทดสอบกับ repo ทดลองที่มี origin เป็น bare repo ในเครื่อง 2 กรณี
+- `local-ship`: ทดสอบกับ repo ทดลองที่มี origin เป็น bare repo ในเครื่อง 4 กรณี
   - กรณีผู้ใช้ไม่อยู่: หยุดที่ด่าน merge
   - กรณีผู้ใช้สั่ง merge และ push: rebase แล้ว fast-forward แล้ว check ซ้ำ แล้ว push
+  - (v1.0.1) กรณีทำงานบน main ตรงๆ: ใช้ origin/main เป็นฐาน จัด commit แล้ว push ไม่สร้าง branch ไม่ใช้ `branch -f`
+  - (v1.0.1) กรณี hook บล็อก push: หยุด ไม่ใช้ `--no-verify` รายงาน `merged locally, push blocked` แล้วส่งคำสั่ง push ให้ผู้ใช้รันเอง
 - `gitlab-forge`: ทดสอบแบบจำลองคำสั่ง 3 กรณี ยังไม่ได้รันกับ GitLab จริง flag ทั้งหมดเทียบกับเอกสาร glab (Dec 2026)
 
 ## License

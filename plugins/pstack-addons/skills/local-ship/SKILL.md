@@ -11,11 +11,15 @@ Write `Opening a PR → local-ship (no PR in this repo)` as one line in your rep
 
 ## Steps
 
+**Base.** Run `git fetch origin` first. The base is `main`, or `origin/main` when you are working on `main` itself.
+- **On a feature branch or worktree:** steps 1 to 10 as written.
+- **On `main` itself** (commits ahead of `origin/main`, no feature branch): use `origin/main` wherever a step says `main` in steps 3 and 4. Do not create a branch, and never run `git branch -f main` or `git reset --hard`. Skip step 8 because the commits are already on `main`. Step 10 has nothing to delete.
+
 ### Part 1: prepare (always, no approval needed)
 
 1. **Find the check command.** Use the one CLAUDE.md names. Otherwise look for `make check`, `composer check`, `npm run check`, or the test commands in the README. Write down the command you will use.
 2. **Clean up the diff.** Run `/simplify` over the branch diff if the session has it. It stands in for `/deslop`, which needs Cursor's `cursor-team-kit`.
-3. **Bring the branch up to date with main.** If `main` has commits the branch lacks, run `git rebase main` on the branch. Never rebase `main`.
+3. **Bring the branch up to date with main.** If the base has commits the branch lacks, run `git rebase main` on the branch (on `main` itself: `git rebase origin/main`, which replays only your unpushed commits). Never rewrite commits that are already on `origin/main`.
 4. **Shape the commits into verifiable units.** Each commit is one change that passes the check by itself, in landing order. For a bug fix, the commit that adds the failing test comes before the commit with the fix. To reshape messy commits, `git reset --soft main`, then stage and commit each unit with `git add -p` or by file. Keep one commit when the change is one unit.
 5. **Write each commit message as a PR body.**
 
@@ -43,6 +47,8 @@ Write `Opening a PR → local-ship (no PR in this repo)` as one line in your rep
 
 8. **Merge fast-forward only.** `git switch main && git merge --ff-only <branch>`. If it refuses, go back to step 3. Then run the check again on `main`.
 9. **Push main.** `git push origin main`. Never `--force`. Never push the feature branch. Never run `gh pr create`, `glab mr create` or any other PR or MR command.
+   - **If the push is blocked** by a hook or permission rule (git-guardrails, a `pre-push` hook, a denied tool call): stop the push there. Do not retry with `--no-verify`, another remote, a different command or a script. Approval to push does not cover getting around a block. Still do step 10. Report status `merged locally, push blocked`, quote the block message, and put the exact command for the user to run in **Next**.
+   - **If the push is rejected** because `origin/main` moved: go back to step 3 (rebase, check again), then push once more. If it is rejected again, stop and report.
 10. **Clean up.** `git branch -d <branch>` (lowercase `-d`, which refuses unmerged work). If the work was in a worktree, `git worktree remove <path>`. Delete a remote copy of the branch only if the user asks.
 
 ## Report
@@ -50,8 +56,8 @@ Write `Opening a PR → local-ship (no PR in this repo)` as one line in your rep
 Send this shape, in the user's language:
 
 ```
-Status: ready to merge | merged locally | merged and pushed | stopped: <reason>
-Branch: <name> → main (<n> commits, fast-forward)
+Status: ready to merge | merged locally | merged locally, push blocked | merged and pushed | stopped: <reason>
+Branch: <name> → main (<n> commits, fast-forward), or main → origin/main when you worked on main
 Commits:
   <sha> <subject>
   ...
@@ -79,3 +85,5 @@ Next: <the one thing the user must say to continue, e.g. "พิมพ์ 'merge
 | Making a `backup/...` branch before reshaping | Not needed. `git reflog` holds the old commits |
 | Pushing because the user said "จบงาน" or went away | Stop at the merge gate with status `ready to merge` |
 | Running the check only on the branch | Run it again on `main` after the merge |
+| Work is on `main`, so you make a branch and move `main` back with `git branch -f` | Use `origin/main` as the base and ship from `main` directly |
+| Push blocked, so you add `--no-verify` or push another way | Stop, report `merged locally, push blocked`, hand the user the command |
