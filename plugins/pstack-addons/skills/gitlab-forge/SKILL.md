@@ -15,7 +15,11 @@ Read the global `~/.claude/CLAUDE.md` and the project's `CLAUDE.md`.
 - **The global file forbids GitLab or MRs, and the project file states an exception for this repo in words ("repo นี้ใช้ GitLab ได้"):** use this skill.
 - **The global file forbids GitLab or MRs, and the project file only says "use GitLab" without naming the exception:** treat it as a conflict. Do every local step (rebase, check, commit messages), push nothing, and ask the user which rule wins. If the user is away, stop there and report. If the user picks the global rule, finish with the **local-ship** skill.
 
-Then run `glab auth status`. If glab is missing or not logged in, stop and tell the user (`brew install glab`, then `glab auth login`). Never paste or ask for a token. The flags below match the glab docs on its main branch (Dec 2026). If one errors, read `glab <command> --help` and use what it lists.
+Then run `glab --version` and `glab auth status`. If glab is missing or not logged in, stop and tell the user (`brew install glab`, then `glab auth login`). Never paste or ask for a token. The flags below match the glab docs on its main branch (Dec 2026). If one errors, read `glab <command> --help` and use the flag it lists for the same meaning. Never drop a flag that turns a default off:
+
+- `glab mr merge` without `--auto-merge` in its help: stop and report the glab version instead of merging. Never merge without turning auto-merge off.
+- `glab mr create` without `--description-file` (glab 1.36 has none): write the body to a file and pass `--description "$(cat body.md)"`.
+- `glab mr note create … --reply` missing (glab 1.36 has only `glab mr note -m`): stop and report. A top-level note in place of a thread reply leaves the thread open.
 
 ## 1. Command map
 

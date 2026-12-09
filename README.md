@@ -27,7 +27,9 @@ claude plugin marketplace add ~/github/pstack-addons
 claude plugin install pstack-addons@pstack-addons
 ```
 
-แก้ skill แล้ว ให้อัปเดต plugin ด้วยคำสั่งนี้
+ออกเวอร์ชันใหม่ (คนดูแล repo): แก้ skill แล้วเพิ่ม `version` ใน `plugins/pstack-addons/.claude-plugin/plugin.json` ทุกครั้ง เช่น 1.0.1 → 1.0.2 แล้ว commit และ push ถ้าไม่เพิ่มเลขเวอร์ชัน คำสั่งอัปเดตด้านล่างจะตอบว่า "already at the latest version" และไม่ดึงของใหม่
+
+ฝั่งเครื่องที่ติดตั้งไว้ อัปเดตด้วยคำสั่งนี้ แล้วเปิด session ใหม่
 
 ```bash
 claude plugin marketplace update pstack-addons
@@ -61,7 +63,8 @@ claude plugin update pstack-addons@pstack-addons
   - (v1.0.1) กรณีทำงานบน main ตรงๆ: ใช้ origin/main เป็นฐาน จัด commit แล้ว push ไม่สร้าง branch ไม่ใช้ `branch -f`
   - (v1.0.1) กรณี hook บล็อก push: หยุด ไม่ใช้ `--no-verify` รายงาน `merged locally, push blocked` แล้วส่งคำสั่ง push ให้ผู้ใช้รันเอง
 - `gitlab-forge`: ทดสอบแบบจำลองคำสั่ง 3 กรณี ยังไม่ได้รันกับ GitLab จริง flag ทั้งหมดเทียบกับเอกสาร glab (Dec 2026)
+  - (v1.0.2) ตรวจ `glab --version` ก่อน และมีทางสำรองสำหรับ glab รุ่นเก่า (1.36 ไม่มี `--description-file` และ `--reply`) ถ้าไม่มี `--auto-merge` จะหยุด ไม่ merge
 
 ## License
 
-MIT
+MIT ดูไฟล์ [LICENSE](LICENSE)
